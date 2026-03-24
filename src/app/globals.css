@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+    --gradient-start: 222 89% 62%;
+    --gradient-mid: 266 84% 68%;
+    --gradient-end: 318 83% 65%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --gradient-start: 210 96% 72%;
+    --gradient-mid: 260 85% 70%;
+    --gradient-end: 325 82% 66%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 20%, hsl(var(--gradient-start) / 0.18), transparent 45%),
+      radial-gradient(circle at 80% 0%, hsl(var(--gradient-end) / 0.16), transparent 40%),
+      linear-gradient(135deg, hsl(var(--background)), hsl(var(--background)));
+  }
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: auto;
+    width: 36rem;
+    height: 36rem;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.45;
+    z-index: -2;
+    pointer-events: none;
+    background: radial-gradient(circle, hsl(var(--gradient-mid)), transparent 65%);
+    animation: glowFloat 18s ease-in-out infinite;
+  }
+  body::before {
+    top: -8rem;
+    left: -10rem;
+  }
+  body::after {
+    bottom: -12rem;
+    right: -8rem;
+    animation-delay: 6s;
+  }
+}
+
+@layer utilities {.no-hover-lift:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: hsla(var(--foreground) / 0.08) !important;
+}
+
+  .gradient-text {
+    background-image: linear-gradient(120deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .glass-panel {
+    position: relative;
+    border: 1px solid hsla(var(--foreground) / 0.08);
+    background: linear-gradient(
+      135deg,
+      hsla(var(--background) / 0.85),
+      hsla(var(--background) / 0.65)
+    );
+    box-shadow: 0 25px 60px hsla(var(--gradient-mid) / 0.15);
+    backdrop-filter: blur(18px);
+    transition: border-color 0.4s ease, transform 0.6s ease, box-shadow 0.4s ease;
+  }
+
+  .glass-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    mask:
+      linear-gradient(#000, #000) content-box,
+      linear-gradient(#000, #000);
+    mask-composite: exclude;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .glass-panel:hover {
+    border-color: hsla(var(--gradient-mid) / 0.65);
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 30px 80px hsla(var(--gradient-end) / 0.25);
+  }
+
+  .pulse-pill {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pulse-pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, hsla(var(--gradient-mid) / 0.35), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 6s ease-in-out infinite;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(hsla(var(--foreground) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(var(--foreground) / 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at top, rgba(0, 0, 0, 0.6), transparent 70%);
+    opacity: 0.4;
+    animation: gridPan 40s linear infinite;
+  }
+
+  .hero-aurora {
+    position: absolute;
+    inset: -30% -10% -10%;
+    background: radial-gradient(circle at 20% 20%, hsl(var(--gradient-start) / 0.45), transparent 55%),
+      radial-gradient(circle at 70% 0%, hsl(var(--gradient-mid) / 0.4), transparent 50%),
+      radial-gradient(circle at 90% 60%, hsl(var(--gradient-end) / 0.35), transparent 45%);
+    filter: blur(30px);
+    opacity: 0.9;
+    animation: auroraShift 22s ease-in-out infinite alternate;
+  }
+
+  .float-slow {
+    animation: float 10s ease-in-out infinite;
+  }
+}
+
+@keyframes glowFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes auroraShift {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 4%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-1%, 0, 0) scale(1.02);
+  }
+}
+
+@keyframes gridPan {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 120px 120px;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
